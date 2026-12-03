@@ -1,0 +1,179 @@
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #e2e8f0;
+    background-color: #0f172a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+.notificationsFrame {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.panel {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background-color: #334155;
+}
+
+.header h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.menuIcon {
+    position: relative;
+    width: 26px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.dashTop,
+.dashBottom {
+    position: absolute;
+    height: 3px;
+    background-color: #e2e8f0;
+    border-radius: 3px;
+}
+
+.dashTop {
+    top: 5px;
+    width: 16px;
+}
+
+.dashBottom {
+    bottom: 5px;
+    width: 26px;
+}
+
+.circle {
+    position: absolute;
+    top: 3px;
+    right: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #e2e8f0;
+}
+
+.searchInput {
+    width: 150px;
+    padding: 9px 12px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-size: 0.9rem;
+}
+
+.searchIcon {
+    color: #e2e8f0;
+    font-size: 1rem;
+}
+
+.content {
+    position: relative;
+    padding: 24px;
+}
+
+.line {
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 53px;
+    width: 2px;
+    background-color: #475569;
+}
+
+.item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    column-gap: 16px;
+    row-gap: 5px;
+    margin-bottom: 24px;
+    align-items: center;
+}
+
+.item:last-child {
+    margin-bottom: 0;
+}
+
+.avatar {
+    grid-row: span 2;
+}
+
+.avatar img {
+    display: block;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #475569;
+}
+
+.time {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+.item p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 540px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .header h2 {
+        flex-basis: calc(100% - 38px);
+    }
+
+    .searchInput {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .line {
+        left: 45px;
+    }
+
+    .notificationsFrame {
+        padding: 16px 12px;
+    }
+}
