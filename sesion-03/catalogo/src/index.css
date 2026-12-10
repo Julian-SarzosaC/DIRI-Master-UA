@@ -1,0 +1,716 @@
+:root {
+    /* Identidad cromática */
+    --color-primario: #F0D5DF;
+    --color-primario-suave: #F8ECF0;
+    --color-primario-oscuro: #51466E;
+
+    /* Colores complementarios */
+    --color-secundario: #DDD3EE;
+    --color-acento: #B8D8EB;
+    --color-melocoton: #F8E5DB;
+
+    /* Encabezado del catálogo */
+    --color-banner: #E9EAF0;
+
+    /* Fondos y superficies */
+    --color-fondo: #F7F5FC;
+    --color-superficie: #FFFDFE;
+
+    /* Textos */
+    --color-texto: #30283E;
+    --color-texto-secundario: #71677E;
+
+    /* Bordes y estados */
+    --color-borde: #DDD6E8;
+    --color-error: #A63D5B;
+
+    /* Bordes redondeados */
+    --radio-pequeno: 8px;
+    --radio-mediano: 12px;
+    --radio-grande: 20px;
+
+    /* Sombras */
+    --sombra-suave: 0 4px 16px rgba(81, 70, 110, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* Cabecera principal */
+
+.cabecera {
+    background-color: var(--color-primario-oscuro);
+    color: var(--color-superficie);
+    padding: 24px clamp(16px, 5vw, 64px);
+}
+
+.identidad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-primario);
+    color: var(--color-primario-oscuro);
+    border-radius: var(--radio-mediano);
+}
+
+.marca-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.marca-nombre {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.marca-eslogan {
+    font-size: 13px;
+    color: var(--color-primario);
+}
+
+.marca-decoracion {
+    color: var(--color-primario);
+    flex-shrink: 0;
+}
+
+/* Navegación principal */
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.enlace {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: var(--color-superficie);
+    text-decoration: none;
+    border-radius: var(--radio-pequeno);
+    transition: background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.enlace:hover {
+    background-color: var(--color-secundario);
+    color: var(--color-texto);
+}
+
+.enlace.activo {
+    background-color: var(--color-primario);
+    color: var(--color-texto);
+    font-weight: 600;
+}
+
+.enlace:focus-visible {
+    outline: 2px solid var(--color-superficie);
+    outline-offset: 3px;
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 480px) {
+
+    .cabecera {
+        padding: 16px;
+    }
+
+    .marca-nombre {
+        font-size: 20px;
+    }
+
+    .marca-eslogan {
+        font-size: 12px;
+    }
+
+    .menu {
+        gap: 6px;
+    }
+
+    .enlace {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}
+
+/* Contenedor principal de las vistas */
+
+.contenido-principal {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(16px, 4vw, 48px);
+}
+
+/* Página de inicio */
+
+.pagina-inicio {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Banner de presentación */
+
+.banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(24px, 5vw, 56px);
+    background-color: var(--color-banner);
+    border-radius: var(--radio-grande);
+}
+
+.banner-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 650px;
+}
+
+.banner-etiqueta {
+    color: var(--color-primario-oscuro);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.banner h1 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.2;
+    color: var(--color-texto);
+}
+
+.banner p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-texto-secundario);
+}
+
+/* Botón principal reutilizable */
+
+.boton-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background-color: var(--color-primario-oscuro);
+    color: var(--color-superficie);
+    border: none;
+    border-radius: var(--radio-mediano);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.boton-primario:hover {
+    background-color: var(--color-primario);
+    color: var(--color-texto);
+}
+
+.boton-primario:focus-visible {
+    outline: 2px solid var(--color-primario-oscuro);
+    outline-offset: 4px;
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 600px) {
+
+    .banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .banner p {
+        font-size: 14px;
+    }
+
+}
+
+/* Ilustración vectorial del banner */
+
+.mando-gaming {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* Adaptación de la ilustración */
+
+@media (max-width: 900px) {
+
+    .mando-gaming {
+        max-width: 240px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .mando-gaming {
+        max-width: 220px;
+        align-self: center;
+    }
+
+}
+
+/* Estadísticas de la página de inicio */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-estadistica {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px;
+    border-radius: var(--radio-grande);
+    box-shadow: var(--sombra-suave);
+}
+
+.tarjeta-estadistica.lavanda {
+    background-color: var(--color-secundario);
+}
+
+.tarjeta-estadistica.azul {
+    background-color: var(--color-acento);
+}
+
+.tarjeta-estadistica.melocoton {
+    background-color: var(--color-melocoton);
+}
+
+.estadistica-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-superficie);
+    color: var(--color-primario-oscuro);
+    border-radius: var(--radio-mediano);
+}
+
+.estadistica-valor {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-texto);
+}
+
+.estadistica-titulo {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-primario-oscuro);
+}
+
+/* Adaptación de las estadísticas */
+
+@media (max-width: 600px) {
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .tarjeta-estadistica {
+        padding: 20px;
+    }
+
+}
+
+/* Página del catálogo */
+
+.pagina-catalogo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.encabezado-pagina h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 4vw, 36px);
+}
+
+.encabezado-pagina p {
+    margin: 0;
+    color: var(--color-texto-secundario);
+}
+
+/* Búsqueda y filtrado */
+
+.buscador {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.formulario-busqueda {
+    display: flex;
+    gap: 12px;
+}
+
+.campo-busqueda {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+    padding: 12px 16px;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-mediano);
+    color: var(--color-primario-oscuro);
+}
+
+.campo-busqueda input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: var(--color-texto);
+}
+
+.campo-busqueda:focus-within {
+    outline: 2px solid var(--color-primario-oscuro);
+}
+
+/* Distribución del catálogo */
+
+.catalogo-contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.panel-catalogo {
+    min-width: 0;
+    padding: 24px;
+    background-color: var(--color-superficie);
+    border-radius: var(--radio-grande);
+    box-shadow: var(--sombra-suave);
+}
+
+.panel-catalogo h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.panel-catalogo p {
+    line-height: 1.6;
+}
+
+/* Tabla de videojuegos */
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.tabla-videojuegos {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-videojuegos th,
+.tabla-videojuegos td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-videojuegos th {
+    background-color: var(--color-secundario);
+    font-size: 14px;
+}
+
+.tabla-videojuegos tbody tr:hover {
+    background-color: var(--color-primario-suave);
+}
+
+.tabla-videojuegos .fila-seleccionada {
+    background-color: var(--color-primario);
+}
+
+.boton-videojuego {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: var(--color-texto);
+    text-align: left;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Detalle del videojuego */
+
+.detalle-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    text-align: center;
+    color: var(--color-texto-secundario);
+}
+
+.videojuego-imagen {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background-color: var(--color-banner);
+    border-radius: var(--radio-mediano);
+}
+
+.etiquetas-videojuego {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiqueta-categoria,
+.etiqueta-plataforma {
+    padding: 6px 12px;
+    border-radius: var(--radio-pequeno);
+    font-size: 14px;
+}
+
+.etiqueta-categoria {
+    background-color: var(--color-secundario);
+}
+
+.etiqueta-plataforma {
+    background-color: var(--color-acento);
+}
+
+.precio-videojuego {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background-color: var(--color-melocoton);
+    border-radius: var(--radio-mediano);
+}
+
+.precio-videojuego strong {
+    font-size: 26px;
+}
+
+/* Diálogo modal */
+
+.modal {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    padding: 32px;
+    border: none;
+    border-radius: var(--radio-grande);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    text-align: center;
+}
+
+.modal>svg {
+    color: var(--color-error);
+}
+
+.modal::backdrop {
+    background-color: rgba(48, 40, 62, 0.55);
+}
+
+/* Adaptación responsive del catálogo */
+
+@media (max-width: 850px) {
+
+    .catalogo-contenido {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .formulario-busqueda {
+        flex-direction: column;
+    }
+
+    .panel-catalogo {
+        padding: 16px;
+    }
+
+    .videojuego-imagen {
+        height: 200px;
+    }
+
+}
+
+/* Centro de ayuda */
+
+.pagina-ayuda {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.menu-ayuda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.enlace-ayuda {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background-color: var(--color-superficie);
+    color: var(--color-primario-oscuro);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-mediano);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.enlace-ayuda:hover {
+    background-color: var(--color-secundario);
+}
+
+.enlace-ayuda.activo {
+    background-color: var(--color-primario);
+}
+
+.contenido-ayuda {
+    line-height: 1.7;
+}
+
+.contenido-ayuda details {
+    margin-bottom: 12px;
+    padding: 16px;
+    background-color: var(--color-fondo);
+    border-radius: var(--radio-mediano);
+}
+
+.contenido-ayuda summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.contenido-ayuda details[open] {
+    background-color: var(--color-primario-suave);
+}
+
+/* Página de ruta no encontrada */
+
+.pagina-no-encontrada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 50vh;
+    padding: 24px;
+    text-align: center;
+}
+
+.pagina-no-encontrada>svg {
+    color: var(--color-primario-oscuro);
+}
+
+.codigo-error {
+    font-size: clamp(64px, 12vw, 110px);
+    font-weight: 700;
+    color: var(--color-primario-oscuro);
+}
+
+.pagina-no-encontrada h1,
+.pagina-no-encontrada p {
+    margin: 0;
+}
+
+/* Estructura general y pie de página */
+
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.contenido-principal {
+    flex: 1;
+}
+
+.pie-pagina {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--color-texto-secundario);
+    font-size: 13px;
+    border-top: 1px solid var(--color-borde);
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 600px) {
+
+    .menu-ayuda {
+        flex-direction: column;
+    }
+
+    .enlace-ayuda {
+        width: 100%;
+    }
+
+}
