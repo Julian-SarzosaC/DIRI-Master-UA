@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import EnrolmentForm from './component/EnrolmentForm';
-import type { ChangeEvent } from 'react';
+import type { FormEvent } from 'react';
 import './App.css';
 
 function App() {
@@ -9,9 +9,14 @@ function App() {
   const [enrolmentData, setEnrolmentData] = useState(0)
 
   const handleProgramChange = (
-    event: ChangeEvent<HTMLInputElement>
+    event: FormEvent<HTMLDivElement>
   ) => {
-    setProgram(event.target.value);
+    const input = event.target as HTMLInputElement;
+    setProgram(input.value);
+  };
+
+  const handleChangeEnrolments = (updateEnrolments: number) => {
+    setEnrolmentData(updateEnrolments);
   };
 
   return (
@@ -22,15 +27,15 @@ function App() {
 
         <p>Selecciona el tipo de estudios:</p>
 
-        <div className="programOptions">
+        <div className="programOptions"
+          onChange={handleProgramChange}>
 
           <label className="programOption">
             <input
               type="radio"
               name="program"
               value="UG"
-              checked={program === "UG"}
-              onChange={handleProgramChange}
+              defaultChecked
             />
 
             <span>Grado</span>
@@ -41,8 +46,6 @@ function App() {
               type="radio"
               name="program"
               value="PG"
-              checked={program === "PG"}
-              onChange={handleProgramChange}
             />
 
             <span>Postgrado</span>
@@ -50,9 +53,16 @@ function App() {
 
         </div>
 
+        <div className="enrolmentCounter">
+          Matriculaciones actuales: {enrolmentData}
+        </div>
+
       </div>
       <div>
-        <EnrolmentForm chosenProgram={program} onChangeEnrolments={setEnrolmentData} currentEnrolments={enrolmentData} />
+        <EnrolmentForm
+          chosenProgram={program}
+          onChangeEnrolments={handleChangeEnrolments}
+          currentEnrolments={enrolmentData} />
       </div>
     </div>
   );
