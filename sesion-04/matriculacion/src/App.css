@@ -1,0 +1,155 @@
+/* Contenedor principal de la aplicación */
+#root {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* Encabezado principal */
+.app-header {
+  padding: 24px;
+  margin-bottom: 32px;
+
+  background-color: var(--color-primary);
+  color: #ffffff;
+
+  border-radius: 12px;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Contenido principal */
+.app-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  width: 100%;
+}
+
+/* Pie de página */
+.app-footer {
+  margin-top: 32px;
+  padding: 20px;
+
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-secondary);
+
+  border-top: 1px solid var(--color-border);
+}
+
+/* Diseño responsive */
+@media (max-width: 600px) {
+  #root {
+    padding: 16px 12px;
+  }
+
+  .app-header {
+    padding: 20px;
+  }
+
+  .app-header h1 {
+    font-size: 22px;
+  }
+
+  .app-content {
+    gap: 16px;
+  }
+}
+
+/* Selector de programa académico */
+.programSelector {
+  width: calc(100% - 32px);
+  max-width: 440px;
+  margin: 24px auto;
+  padding: 24px;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(32, 61, 80, 0.08);
+}
+
+.programSelector h2 {
+  margin: 0 0 8px;
+
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.programSelector p {
+  margin: 0 0 20px;
+
+  font-size: 14px;
+  color: var(--color-secondary);
+}
+
+/* Distribución de las opciones */
+.programOptions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Tarjeta de cada opción */
+.programOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 18px 12px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+
+  transition: background-color 0.2s,
+    border-color 0.2s;
+}
+
+/* Radio button */
+.programOption input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Opción seleccionada */
+.programOption:has(input:checked) {
+  background-color: #e5edf4;
+  border-color: var(--color-primary);
+}
+
+/* Interacción */
+.programOption:hover {
+  border-color: var(--color-primary);
+}
+
+/* Navegación mediante teclado */
+.programOption:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Diseño responsive */
+@media (max-width: 380px) {
+  .programOptions {
+    grid-template-columns: 1fr;
+  }
+}

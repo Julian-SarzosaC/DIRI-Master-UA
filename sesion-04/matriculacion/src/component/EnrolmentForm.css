@@ -1,0 +1,118 @@
+/* Formulario de matriculación */
+.enrolForm {
+    width: calc(100% - 32px);
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 32px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(32, 61, 80, 0.10);
+}
+
+/* Título */
+.enrolForm h1 {
+    margin: 0 0 20px;
+    padding-bottom: 20px;
+
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-text);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Etiquetas */
+.enrolForm label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* Campos de texto */
+.enrolForm input[type="text"] {
+    width: 100%;
+    padding: 13px 15px;
+
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--color-text);
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Campo seleccionado */
+.enrolForm input[type="text"]:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 75, 99, 0.12);
+}
+
+/* Botón de registro */
+.enrolForm input[type="submit"] {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px 20px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+/* Interacción con el botón */
+.enrolForm input[type="submit"]:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.enrolForm input[type="submit"]:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+/* Mensaje de bienvenida */
+.enrolForm .message {
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--color-success);
+}
+
+.enrolForm .message:empty {
+    display: none;
+}
+
+/* Espaciado gestionado mediante flexbox */
+.enrolForm br {
+    display: none;
+}
+
+/* Diseño responsive */
+@media (max-width: 480px) {
+    .enrolForm {
+        margin: 24px auto;
+        padding: 24px;
+        border-radius: 14px;
+    }
+
+    .enrolForm h1 {
+        font-size: 22px;
+    }
+}
