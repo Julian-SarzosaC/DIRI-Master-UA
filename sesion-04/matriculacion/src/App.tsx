@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import EnrolmentForm from './component/EnrolmentForm';
+import EnrolList from './component/EnrolList/EnrolList';
+import type { Student } from './entities/Student';
 import type { FormEvent } from 'react';
 import './App.css';
 
 function App() {
   const [program, setProgram] = useState("UG");
 
-  const [enrolmentData, setEnrolmentData] = useState(0)
+  const [ugEnrolmentData, setUgEnrolmentData] = useState(0)
+  const [pgEnrolmentData, setPgEnrolmentData] = useState(0)
+  const [student, setStudent] = useState<Student>();
 
   const handleProgramChange = (
     event: FormEvent<HTMLDivElement>
@@ -16,7 +20,15 @@ function App() {
   };
 
   const handleChangeEnrolments = (updateEnrolments: number) => {
-    setEnrolmentData(updateEnrolments);
+    if (program === "UG") {
+      setUgEnrolmentData(updateEnrolments);
+    } else {
+      setPgEnrolmentData(updateEnrolments);
+    }
+  };
+
+  const selectEnrolmentData = (): number => {
+    return program === "UG" ? ugEnrolmentData : pgEnrolmentData;
   };
 
   return (
@@ -54,7 +66,7 @@ function App() {
         </div>
 
         <div className="enrolmentCounter">
-          Matriculaciones actuales: {enrolmentData}
+          Matriculaciones actuales: {selectEnrolmentData()}
         </div>
 
       </div>
@@ -62,7 +74,10 @@ function App() {
         <EnrolmentForm
           chosenProgram={program}
           onChangeEnrolments={handleChangeEnrolments}
-          currentEnrolments={enrolmentData} />
+          currentEnrolments={selectEnrolmentData()}
+          onStudentChanged={setStudent}
+        />
+        <EnrolList student={student} />
       </div>
     </div>
   );

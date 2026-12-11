@@ -1,0 +1,110 @@
+/* Contenedor principal de la lista */
+.enrolList {
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+
+    margin: 32px auto;
+    padding: 24px;
+
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+
+    box-shadow: 0 8px 24px rgba(32, 61, 80, 0.08);
+
+    overflow-x: auto;
+}
+
+/* Título de la lista */
+.enrolList h2 {
+    margin: 0 0 8px;
+
+    color: #203d50;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Descripción */
+.enrolList p {
+    margin: 0 0 24px;
+
+    color: #708395;
+    font-size: 14px;
+}
+
+/* Tabla Fluent UI */
+.enrolList [role="grid"] {
+    width: 100%;
+    min-width: 420px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+/* Encabezado de la tabla */
+.enrolList [role="columnheader"] {
+    padding: 16px 12px;
+
+    background-color: #254b63;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Celdas de la tabla */
+.enrolList [role="gridcell"] {
+    padding: 14px 12px;
+
+    color: #203d50;
+    font-size: 14px;
+
+    border-bottom: 1px solid #e5edf4;
+}
+
+/* Filas alternadas */
+.enrolList [role="row"]:nth-child(even) {
+    background-color: #f4f7fa;
+}
+
+/* Interacción con las filas */
+.enrolList [role="row"]:has([role="gridcell"]):hover {
+    background-color: #e5edf4;
+    transition: background-color 0.2s ease;
+}
+
+/* Identificador del programa académico */
+.programBadge {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    background-color: #e5edf4;
+    color: #254b63;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    border-radius: 6px;
+}
+
+/* Diseño responsive */
+@media (max-width: 600px) {
+    .enrolList {
+        margin: 24px auto;
+        padding: 16px;
+
+        border-radius: 12px;
+    }
+
+    .enrolList h2 {
+        font-size: 18px;
+    }
+
+    .enrolList [role="gridcell"] {
+        font-size: 13px;
+    }
+}
