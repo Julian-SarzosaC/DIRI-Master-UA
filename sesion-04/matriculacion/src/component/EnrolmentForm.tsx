@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import './EnrolmentForm.css';
 import type { Student } from '../entities/Student';
@@ -8,6 +8,8 @@ interface EnrolmentFormProps {
     currentEnrolments: number;
     onChangeEnrolments: (updateEnrolments: number) => void;
     onStudentChanged: (student: Student) => void;
+    editingStudent?: Student;
+    onCancelEditing: () => void;
 }
 
 function EnrolmentForm(props: EnrolmentFormProps) {
@@ -15,21 +17,68 @@ function EnrolmentForm(props: EnrolmentFormProps) {
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [welcomeMessage, setWelcomeMessage] = useState("");
+    const [btnTitle, setBtnTitle] = useState("Registrar");
+    const [editingStudentID, setEditingStudentID] = useState<string>();
 
     const nameInputRef = useRef<HTMLInputElement>(null);
 
+    const clearForm = () => {
+        setEditingStudentID(undefined);
+        setFirstName("");
+        setLastName("");
+        setBtnTitle("Registrar");
+        nameInputRef.current?.focus();
+    };
+
+    const handleCancel = (): void => {
+        clearForm();
+        setWelcomeMessage("");
+        props.onCancelEditing();
+    };
+
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-        setWelcomeMessage(`Bienvenido/a ${firstName} ${lastName}`);
-        props.onChangeEnrolments(props.currentEnrolments + 1);
+        event.preventDefault();
+
+        if (!firstName.trim() || !lastName.trim()) {
+            setWelcomeMessage("Completa el nombre y los apellidos.");
+            return;
+        }
+
         const student: Student = {
-            firstName: firstName,
-            lastName: lastName,
+            id: editingStudentID,
+            firstName: firstName.trim(),
+            lastName: lastName.trim(),
             program: props.chosenProgram
         };
+
+        if (editingStudentID === undefined) {
+            props.onChangeEnrolments(props.currentEnrolments + 1);
+            setWelcomeMessage(`Bienvenido/a ${student.firstName} ${student.lastName}`);
+        } else {
+            setWelcomeMessage(`Estudiante actualizado: ${student.firstName} ${student.lastName}`);
+        }
+
         props.onStudentChanged(student);
-        event.currentTarget.reset();
-        event.preventDefault();
+
+        clearForm();
     };
+
+    useEffect(() => {
+        if (props.editingStudent) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setEditingStudentID(props.editingStudent.id);
+
+            setFirstName(props.editingStudent.firstName);
+            setLastName(props.editingStudent.lastName);
+            setBtnTitle("Actualizar");
+            setWelcomeMessage("");
+        } else {
+            setEditingStudentID(undefined);
+            setFirstName("");
+            setLastName("");
+            setBtnTitle("Registrar");
+        }
+    }, [props.editingStudent]);
 
     return (
 
@@ -44,8 +93,10 @@ function EnrolmentForm(props: EnrolmentFormProps) {
                     type="text"
                     id="fname"
                     name="fname"
-                    onBlur={(event) => setFirstName(event.target.value)}
+                    value={firstName}
+                    onChange={(event) => setFirstName(event.target.value)}
                     ref={nameInputRef}
+                    required
                 />
 
                 <label htmlFor="lname">Apellidos:</label>
@@ -54,9 +105,22 @@ function EnrolmentForm(props: EnrolmentFormProps) {
                     type="text"
                     id="lname"
                     name="lname"
-                    onBlur={(event) => setLastName(event.target.value)} />
+                    value={lastName}
+                    onChange={(event) => setLastName(event.target.value)}
+                    required
+                />
 
-                <input type="submit" value="Registrar" />
+                <div className="formActions">
+                    <input type="submit" value={btnTitle} />
+
+                    <button
+                        type="button"
+                        className="cancelButton"
+                        onClick={handleCancel}
+                    >
+                        Cancelar
+                    </button>
+                </div>
 
                 <label id="studentMsg" className="message">{welcomeMessage}</label>
 

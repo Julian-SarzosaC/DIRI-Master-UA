@@ -11,6 +11,7 @@ function App() {
   const [ugEnrolmentData, setUgEnrolmentData] = useState(0)
   const [pgEnrolmentData, setPgEnrolmentData] = useState(0)
   const [student, setStudent] = useState<Student>();
+  const [editingStudent, setEditingStudent] = useState<Student>();
 
   const handleProgramChange = (
     event: FormEvent<HTMLDivElement>
@@ -27,6 +28,29 @@ function App() {
     }
   };
 
+  const handleStudentChanged = (updatedStudent: Student): void => {
+    if (
+      editingStudent &&
+      editingStudent.id === updatedStudent.id &&
+      editingStudent.program !== updatedStudent.program
+    ) {
+      if (editingStudent.program === "UG") {
+        setUgEnrolmentData(prev => prev - 1);
+        setPgEnrolmentData(prev => prev + 1);
+      } else {
+        setPgEnrolmentData(prev => prev - 1);
+        setUgEnrolmentData(prev => prev + 1);
+      }
+    }
+
+    setStudent(updatedStudent);
+    setEditingStudent(undefined);
+  };
+
+  const handleCancelEditing = (): void => {
+    setEditingStudent(undefined);
+  };
+
   const selectEnrolmentData = (): number => {
     return program === "UG" ? ugEnrolmentData : pgEnrolmentData;
   };
@@ -37,6 +61,15 @@ function App() {
     } else {
       setPgEnrolmentData(prev => prev - 1);
     }
+
+    if (editingStudent?.id === student.id) {
+      setEditingStudent(undefined);
+    }
+  };
+
+  const handleStudentEditing = (student: Student): void => {
+    setProgram(student.program);
+    setEditingStudent({ ...student });
   };
 
   return (
@@ -55,7 +88,7 @@ function App() {
               type="radio"
               name="program"
               value="UG"
-              defaultChecked
+              checked={program === "UG"}
             />
 
             <span>Grado</span>
@@ -66,6 +99,7 @@ function App() {
               type="radio"
               name="program"
               value="PG"
+              checked={program === "PG"}
             />
 
             <span>Postgrado</span>
@@ -83,10 +117,13 @@ function App() {
           chosenProgram={program}
           onChangeEnrolments={handleChangeEnrolments}
           currentEnrolments={selectEnrolmentData()}
-          onStudentChanged={setStudent}
+          onStudentChanged={handleStudentChanged}
+          editingStudent={editingStudent}
+          onCancelEditing={handleCancelEditing}
         />
         <EnrolList student={student}
-          onStudentRemoved={handleStudentRemoved} />
+          onStudentRemoved={handleStudentRemoved}
+          onStudentEditing={handleStudentEditing} />
       </div>
     </div>
   );

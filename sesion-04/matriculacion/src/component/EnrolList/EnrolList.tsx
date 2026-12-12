@@ -16,8 +16,18 @@ import './EnrolList.css';
 interface EnrolListProps {
     student?: Student;
     onStudentRemoved: (student: Student) => void;
+    onStudentEditing: (student: Student) => void;
 }
 
+function generateUniqueID(students: Student[]): string {
+    let id: string;
+
+    do {
+        id = crypto.randomUUID();
+    } while (students.some(student => student.id === id));
+
+    return id;
+}
 
 function EnrolList(props: EnrolListProps) {
     const [items, setItems] = useState<Student[]>([]);
@@ -28,6 +38,10 @@ function EnrolList(props: EnrolListProps) {
         ));
 
         props.onStudentRemoved(item);
+    };
+
+    const handleEditStudent = (item: Student) => {
+        props.onStudentEditing(item);
     };
 
     const columns: TableColumnDefinition<Student>[] = [
@@ -57,7 +71,7 @@ function EnrolList(props: EnrolListProps) {
                         className="editButton"
                         aria-label="Editar estudiante"
                         title="Editar estudiante"
-                        disabled
+                        onClick={() => handleEditStudent(item)}
                     >
                         <FaEdit />
                     </button>
@@ -78,14 +92,24 @@ function EnrolList(props: EnrolListProps) {
 
     useEffect(() => {
         if (props.student) {
-            const currentID = props.student.id;
-            if (currentID === undefined) {
-                const student: Student = {
-                    ...props.student,
-                    id: crypto.randomUUID()
-                };
+            const editedStudent = props.student;
+
+            if (editedStudent.id === undefined) {
                 // eslint-disable-next-line react-hooks/set-state-in-effect
-                setItems(prev => [...prev, student]);
+                setItems(prev => {
+                    const student: Student = {
+                        ...editedStudent,
+                        id: generateUniqueID(prev)
+                    };
+
+                    return [...prev, student];
+                });
+            } else {
+                setItems(prev => prev.map(student =>
+                    student.id === editedStudent.id
+                        ? editedStudent
+                        : student
+                ));
             }
         }
     }, [props.student]);

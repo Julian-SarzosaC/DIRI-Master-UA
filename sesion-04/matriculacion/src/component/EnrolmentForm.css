@@ -116,3 +116,44 @@
         font-size: 22px;
     }
 }
+
+.formActions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cancelButton {
+    padding: 12px 24px;
+    background-color: #e5edf4;
+    color: #254b63;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cancelButton:hover {
+    background-color: #cbdce8;
+}
+
+.cancelButton:focus-visible {
+    outline: 2px solid #254b63;
+    outline-offset: 2px;
+}
+
+.formActions input[type="submit"],
+.formActions .cancelButton {
+    flex: 1;
+    width: auto;
+    min-width: 120px;
+    margin: 0;
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 15px;
+}
