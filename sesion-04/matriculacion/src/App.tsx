@@ -31,6 +31,14 @@ function App() {
     return program === "UG" ? ugEnrolmentData : pgEnrolmentData;
   };
 
+  const handleStudentRemoved = (student: Student): void => {
+    if (student.program === "UG") {
+      setUgEnrolmentData(prev => prev - 1);
+    } else {
+      setPgEnrolmentData(prev => prev - 1);
+    }
+  };
+
   return (
     <div className="App">
       <div className="programSelector">
@@ -77,7 +85,8 @@ function App() {
           currentEnrolments={selectEnrolmentData()}
           onStudentChanged={setStudent}
         />
-        <EnrolList student={student} />
+        <EnrolList student={student}
+          onStudentRemoved={handleStudentRemoved} />
       </div>
     </div>
   );

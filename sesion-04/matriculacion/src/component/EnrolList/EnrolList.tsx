@@ -9,34 +9,72 @@ import {
     createTableColumn,
     type TableColumnDefinition
 } from '@fluentui/react-components';
+import { FaEdit, FaTrashAlt } from 'react-icons/fa';
 import type { Student } from '../../entities/Student';
 import './EnrolList.css';
 
 interface EnrolListProps {
     student?: Student;
+    onStudentRemoved: (student: Student) => void;
 }
 
-const columns: TableColumnDefinition<Student>[] = [
-    createTableColumn<Student>({
-        columnId:
-            "firstName",
-        renderHeaderCell: () => "Nombre",
-        renderCell: (item) => item.firstName,
-    }),
-    createTableColumn<Student>({
-        columnId: "lastName",
-        renderHeaderCell: () => "Apellidos",
-        renderCell: (item) => item.lastName,
-    }),
-    createTableColumn<Student>({
-        columnId: "program",
-        renderHeaderCell: () => "Estudios",
-        renderCell: (item) => item.program,
-    })
-];
 
 function EnrolList(props: EnrolListProps) {
     const [items, setItems] = useState<Student[]>([]);
+
+    const handleDeleteStudent = (item: Student) => {
+        setItems(prev => prev.filter(student =>
+            student.id !== item.id
+        ));
+
+        props.onStudentRemoved(item);
+    };
+
+    const columns: TableColumnDefinition<Student>[] = [
+
+        createTableColumn<Student>({
+            columnId: 'firstName',
+            renderHeaderCell: () => 'Nombre',
+            renderCell: (item) => item.firstName
+        }),
+        createTableColumn<Student>({
+            columnId: "lastName",
+            renderHeaderCell: () => "Apellidos",
+            renderCell: (item) => item.lastName,
+        }),
+        createTableColumn<Student>({
+            columnId: "program",
+            renderHeaderCell: () => "Estudios",
+            renderCell: (item) => item.program,
+        }),
+        createTableColumn<Student>({
+            columnId: 'actions',
+            renderHeaderCell: () => 'Acciones',
+            renderCell: (item) => (
+                <div className="studentActions">
+                    <button
+                        type="button"
+                        className="editButton"
+                        aria-label="Editar estudiante"
+                        title="Editar estudiante"
+                        disabled
+                    >
+                        <FaEdit />
+                    </button>
+
+                    <button
+                        type="button"
+                        className="deleteButton"
+                        aria-label="Eliminar estudiante"
+                        title="Eliminar estudiante"
+                        onClick={() => handleDeleteStudent(item)}
+                    >
+                        <FaTrashAlt />
+                    </button>
+                </div>
+            )
+        })
+    ];
 
     useEffect(() => {
         if (props.student) {
