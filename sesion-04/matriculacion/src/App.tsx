@@ -1,88 +1,34 @@
 import { useState } from 'react';
 import EnrolmentForm from './component/EnrolmentForm';
 import EnrolList from './component/EnrolList/EnrolList';
-import type { Student } from './entities/Student';
-import type { FormEvent } from 'react';
+import { EnrolmentViewModel } from './viewmodels/EnrolmentViewModel';
+import { useEnrolment } from './hooks/useEnrolment';
 import './App.css';
 
 function App() {
-  const [program, setProgram] = useState("UG");
 
-  const [ugEnrolmentData, setUgEnrolmentData] = useState(0)
-  const [pgEnrolmentData, setPgEnrolmentData] = useState(0)
-  const [student, setStudent] = useState<Student>();
-  const [editingStudent, setEditingStudent] = useState<Student>();
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [viewModel] = useState(
+    () => new EnrolmentViewModel()
+  );
 
-  const handleProgramChange = (
-    event: FormEvent<HTMLDivElement>
-  ) => {
-    const input = event.target as HTMLInputElement;
-    setProgram(input.value);
-  };
-
-  const handleChangeEnrolments = (updateEnrolments: number) => {
-    if (program === "UG") {
-      setUgEnrolmentData(updateEnrolments);
-    } else {
-      setPgEnrolmentData(updateEnrolments);
-    }
-  };
-
-  const handleStudentChanged = (updatedStudent: Student): void => {
-    if (
-      editingStudent &&
-      editingStudent.id === updatedStudent.id &&
-      editingStudent.program !== updatedStudent.program
-    ) {
-      if (editingStudent.program === "UG") {
-        setUgEnrolmentData(prev => prev - 1);
-        setPgEnrolmentData(prev => prev + 1);
-      } else {
-        setPgEnrolmentData(prev => prev - 1);
-        setUgEnrolmentData(prev => prev + 1);
-      }
-    }
-
-    setStudent(updatedStudent);
-    setEditingStudent(undefined);
-  };
-
-  const handleCancelEditing = (): void => {
-    setEditingStudent(undefined);
-  };
-
-  const selectEnrolmentData = (): number => {
-    return program === "UG" ? ugEnrolmentData : pgEnrolmentData;
-  };
-
-  const handleStudentRemoved = (student: Student): void => {
-    if (student.program === "UG") {
-      setUgEnrolmentData(prev => prev - 1);
-    } else {
-      setPgEnrolmentData(prev => prev - 1);
-    }
-
-    if (editingStudent?.id === student.id) {
-      setEditingStudent(undefined);
-    }
-  };
-
-  const handleStudentEditing = (student: Student): void => {
-    setProgram(student.program);
-    setEditingStudent({ ...student });
-  };
+  const {
+    program,
+    students,
+    editingStudent,
+    isProcessing,
+    currentEnrolments
+  } = useEnrolment(viewModel);
 
   return (
     <div className="App">
+
       <div className="programSelector">
 
         <h2>Programa académico</h2>
 
         <p>Selecciona el tipo de estudios:</p>
 
-        <div className="programOptions"
-          onChange={handleProgramChange}>
+        <div className="programOptions">
 
           <label className="programOption">
             <input
@@ -90,6 +36,7 @@ function App() {
               name="program"
               value="UG"
               checked={program === "UG"}
+              onChange={() => viewModel.changeProgram("UG")}
               disabled={isProcessing}
             />
 
@@ -102,6 +49,7 @@ function App() {
               name="program"
               value="PG"
               checked={program === "PG"}
+              onChange={() => viewModel.changeProgram("PG")}
               disabled={isProcessing}
             />
 
@@ -111,29 +59,30 @@ function App() {
         </div>
 
         <div className="enrolmentCounter">
-          Matriculaciones actuales: {selectEnrolmentData()}
+          Matriculaciones actuales: {currentEnrolments}
         </div>
 
       </div>
+
       <div>
         <EnrolmentForm
           chosenProgram={program}
-          onChangeEnrolments={handleChangeEnrolments}
-          currentEnrolments={selectEnrolmentData()}
-          onStudentChanged={handleStudentChanged}
+          onStudentChanged={viewModel.saveStudent}
           editingStudent={editingStudent}
-          onCancelEditing={handleCancelEditing}
-          onPendingChange={setIsProcessing}
+          onCancelEditing={viewModel.cancelEditing}
+          isProcessing={isProcessing}
         />
+
         <EnrolList
-          student={student}
-          onStudentRemoved={handleStudentRemoved}
-          onStudentEditing={handleStudentEditing}
+          students={students}
+          onStudentRemoved={viewModel.removeStudent}
+          onStudentEditing={viewModel.editStudent}
           isProcessing={isProcessing}
         />
       </div>
+
     </div>
   );
-};
+}
 
 export default App;

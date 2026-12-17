@@ -4,12 +4,10 @@ import type { Student } from '../entities/Student';
 
 interface EnrolmentFormProps {
     chosenProgram: string;
-    currentEnrolments: number;
-    onChangeEnrolments: (updateEnrolments: number) => void;
-    onStudentChanged: (student: Student) => void;
+    onStudentChanged: (student: Student) => Promise<Student>;
     editingStudent?: Student;
     onCancelEditing: () => void;
-    onPendingChange: (pending: boolean) => void;
+    isProcessing: boolean;
 }
 
 type EnrolmentState = {
@@ -24,7 +22,10 @@ function EnrolmentForm(props: EnrolmentFormProps) {
     const [showMessage, setShowMessage] = useState(false);
 
     const editingStudentID = props.editingStudent?.id;
-    const btnTitle = editingStudentID === undefined ? "Registrar" : "Actualizar";
+
+    const btnTitle = editingStudentID === undefined
+        ? "Registrar"
+        : "Actualizar";
 
     const nameInputRef = useRef<HTMLInputElement>(null);
     const shouldFocusName = useRef(false);
@@ -49,8 +50,13 @@ function EnrolmentForm(props: EnrolmentFormProps) {
 
         setShowMessage(true);
 
-        const submittedFirstName = String(data.get("fname") ?? "").trim();
-        const submittedLastName = String(data.get("lname") ?? "").trim();
+        const submittedFirstName = String(
+            data.get("fname") ?? ""
+        ).trim();
+
+        const submittedLastName = String(
+            data.get("lname") ?? ""
+        ).trim();
 
         if (!submittedFirstName || !submittedLastName) {
             return {
@@ -59,10 +65,6 @@ function EnrolmentForm(props: EnrolmentFormProps) {
             };
         }
 
-        await new Promise<void>((resolve) => {
-            setTimeout(resolve, 1000);
-        });
-
         const student: Student = {
             id: editingStudentID,
             firstName: submittedFirstName,
@@ -70,24 +72,30 @@ function EnrolmentForm(props: EnrolmentFormProps) {
             program: props.chosenProgram
         };
 
-        if (editingStudentID === undefined) {
-            props.onChangeEnrolments(props.currentEnrolments + 1);
+        try {
+            const savedStudent = await props.onStudentChanged(student);
+
+            clearForm();
+
+            shouldFocusName.current = true;
+
+            const message = editingStudentID === undefined
+                ? `Bienvenido/a ${savedStudent.firstName} ${savedStudent.lastName}`
+                : `Estudiante actualizado: ${savedStudent.firstName} ${savedStudent.lastName}`;
+
+            return {
+                error: null,
+                message
+            };
+
+        } catch (error) {
+            return {
+                error: error instanceof Error
+                    ? error.message
+                    : "No se pudo completar la operación.",
+                message: null
+            };
         }
-
-        props.onStudentChanged(student);
-
-        clearForm();
-
-        shouldFocusName.current = true;
-
-        const message = editingStudentID === undefined
-            ? `Bienvenido/a ${student.firstName} ${student.lastName}`
-            : `Estudiante actualizado: ${student.firstName} ${student.lastName}`;
-
-        return {
-            error: null,
-            message
-        };
     };
 
     const [state, formAction, pending] = useActionState(
@@ -98,18 +106,14 @@ function EnrolmentForm(props: EnrolmentFormProps) {
         }
     );
 
-    const { onPendingChange } = props;
+    const disabled = pending || props.isProcessing;
 
     useEffect(() => {
-        onPendingChange(pending);
-    }, [pending, onPendingChange]);
-
-    useEffect(() => {
-        if (!pending && shouldFocusName.current) {
+        if (!disabled && shouldFocusName.current) {
             nameInputRef.current?.focus();
             shouldFocusName.current = false;
         }
-    }, [pending]);
+    }, [disabled]);
 
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -122,8 +126,8 @@ function EnrolmentForm(props: EnrolmentFormProps) {
     }, [props.editingStudent]);
 
     return (
-
         <div>
+
             <form className="enrolForm" action={formAction}>
 
                 <h1>Datos del estudiante - {props.chosenProgram}</h1>
@@ -137,7 +141,7 @@ function EnrolmentForm(props: EnrolmentFormProps) {
                     value={firstName}
                     onChange={(event) => setFirstName(event.target.value)}
                     ref={nameInputRef}
-                    disabled={pending}
+                    disabled={disabled}
                     required
                 />
 
@@ -149,29 +153,31 @@ function EnrolmentForm(props: EnrolmentFormProps) {
                     name="lname"
                     value={lastName}
                     onChange={(event) => setLastName(event.target.value)}
-                    disabled={pending}
+                    disabled={disabled}
                     required
                 />
 
                 <div className="formActions">
+
                     <input
                         type="submit"
-                        value={pending
+                        value={disabled
                             ? editingStudentID === undefined
                                 ? "Registrando..."
                                 : "Actualizando..."
                             : btnTitle}
-                        disabled={pending}
+                        disabled={disabled}
                     />
 
                     <button
                         type="button"
                         className="cancelButton"
                         onClick={handleCancel}
-                        disabled={pending}
+                        disabled={disabled}
                     >
                         Cancelar
                     </button>
+
                 </div>
 
                 <div
@@ -179,14 +185,13 @@ function EnrolmentForm(props: EnrolmentFormProps) {
                     className={state.error ? "message error" : "message"}
                     aria-live="polite"
                 >
-                    {showMessage && !pending && (state.error ?? state.message)}
+                    {showMessage && !disabled && (state.error ?? state.message)}
                 </div>
 
             </form>
+
         </div>
-
     );
-
 }
 
 export default EnrolmentForm;
