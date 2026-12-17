@@ -27,7 +27,7 @@ const ListaInstantes: FC<ListaInstantesProps> = ({
                             <button
                                 type="button"
                                 onClick={() => onEliminar(instante.id)}
-                                >
+                            >
                                 Eliminar
                             </button>
                         </li>
