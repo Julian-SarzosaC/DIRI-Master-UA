@@ -48,7 +48,9 @@
     border: 1px solid var(--color-border);
     border-radius: 8px;
 
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
 }
 
 /* Campo seleccionado */
@@ -74,11 +76,13 @@
     border-radius: 8px;
     cursor: pointer;
 
-    transition: background-color 0.2s;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
 }
 
 /* Interacción con el botón */
-.enrolForm input[type="submit"]:hover {
+.enrolForm input[type="submit"]:not(:disabled):hover {
     background-color: var(--color-primary-hover);
 }
 
@@ -93,6 +97,11 @@
     font-weight: 500;
     text-align: center;
     color: var(--color-success);
+}
+
+/* Mensaje de error */
+.enrolForm .message.error {
+    color: #b54747;
 }
 
 .enrolForm .message:empty {
@@ -135,10 +144,12 @@
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
 }
 
-.cancelButton:hover {
+.cancelButton:not(:disabled):hover {
     background-color: #cbdce8;
 }
 
@@ -156,4 +167,18 @@
     padding: 14px 20px;
     font-family: inherit;
     font-size: 15px;
+}
+
+/* Campos desactivados durante el procesamiento */
+.enrolForm input[type="text"]:disabled {
+    background-color: #f4f7fa;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Botones desactivados durante el procesamiento */
+.enrolForm input[type="submit"]:disabled,
+.enrolForm .cancelButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }

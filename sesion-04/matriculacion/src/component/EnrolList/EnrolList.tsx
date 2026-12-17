@@ -17,6 +17,7 @@ interface EnrolListProps {
     student?: Student;
     onStudentRemoved: (student: Student) => void;
     onStudentEditing: (student: Student) => void;
+    isProcessing: boolean;
 }
 
 function generateUniqueID(students: Student[]): string {
@@ -32,7 +33,11 @@ function generateUniqueID(students: Student[]): string {
 function EnrolList(props: EnrolListProps) {
     const [items, setItems] = useState<Student[]>([]);
 
-    const handleDeleteStudent = (item: Student) => {
+    const handleDeleteStudent = (item: Student): void => {
+        if (props.isProcessing) {
+            return;
+        }
+
         setItems(prev => prev.filter(student =>
             student.id !== item.id
         ));
@@ -40,7 +45,11 @@ function EnrolList(props: EnrolListProps) {
         props.onStudentRemoved(item);
     };
 
-    const handleEditStudent = (item: Student) => {
+    const handleEditStudent = (item: Student): void => {
+        if (props.isProcessing) {
+            return;
+        }
+
         props.onStudentEditing(item);
     };
 
@@ -72,6 +81,7 @@ function EnrolList(props: EnrolListProps) {
                         aria-label="Editar estudiante"
                         title="Editar estudiante"
                         onClick={() => handleEditStudent(item)}
+                        disabled={props.isProcessing}
                     >
                         <FaEdit />
                     </button>
@@ -82,6 +92,7 @@ function EnrolList(props: EnrolListProps) {
                         aria-label="Eliminar estudiante"
                         title="Eliminar estudiante"
                         onClick={() => handleDeleteStudent(item)}
+                        disabled={props.isProcessing}
                     >
                         <FaTrashAlt />
                     </button>

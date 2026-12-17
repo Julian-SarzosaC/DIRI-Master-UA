@@ -127,7 +127,9 @@
     border-radius: 8px;
     font-size: 15px;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
 }
 
 .editButton {
@@ -135,7 +137,7 @@
     background-color: #e5edf4;
 }
 
-.editButton:hover {
+.editButton:not(:disabled):hover {
     background-color: #cbdce8;
 }
 
@@ -144,11 +146,17 @@
     background-color: #fbe8e8;
 }
 
-.deleteButton:hover {
+.deleteButton:not(:disabled):hover {
     background-color: #f5cece;
 }
 
 .studentActions button:focus-visible {
     outline: 2px solid #254b63;
     outline-offset: 2px;
+}
+
+.editButton:disabled,
+.deleteButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }

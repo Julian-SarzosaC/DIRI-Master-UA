@@ -116,8 +116,10 @@
   border-radius: 10px;
   cursor: pointer;
 
-  transition: background-color 0.2s,
-    border-color 0.2s;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
 }
 
 /* Radio button */
@@ -136,8 +138,8 @@
   border-color: var(--color-primary);
 }
 
-/* Interacción */
-.programOption:hover {
+/* Interacción con opciones habilitadas */
+.programOption:not(:has(input:disabled)):hover {
   border-color: var(--color-primary);
 }
 
@@ -145,6 +147,16 @@
 .programOption:focus-within {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+/* Opciones desactivadas durante el procesamiento */
+.programOption:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.programOption input[type="radio"]:disabled {
+  cursor: not-allowed;
 }
 
 /* Diseño responsive */

@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
 import './EnrolmentForm.css';
 import type { Student } from '../entities/Student';
 
@@ -10,80 +9,122 @@ interface EnrolmentFormProps {
     onStudentChanged: (student: Student) => void;
     editingStudent?: Student;
     onCancelEditing: () => void;
+    onPendingChange: (pending: boolean) => void;
 }
+
+type EnrolmentState = {
+    error: string | null;
+    message: string | null;
+};
 
 function EnrolmentForm(props: EnrolmentFormProps) {
 
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
-    const [welcomeMessage, setWelcomeMessage] = useState("");
-    const [btnTitle, setBtnTitle] = useState("Registrar");
-    const [editingStudentID, setEditingStudentID] = useState<string>();
+    const [showMessage, setShowMessage] = useState(false);
+
+    const editingStudentID = props.editingStudent?.id;
+    const btnTitle = editingStudentID === undefined ? "Registrar" : "Actualizar";
 
     const nameInputRef = useRef<HTMLInputElement>(null);
+    const shouldFocusName = useRef(false);
 
-    const clearForm = () => {
-        setEditingStudentID(undefined);
+    const clearForm = (): void => {
         setFirstName("");
         setLastName("");
-        setBtnTitle("Registrar");
-        nameInputRef.current?.focus();
     };
 
     const handleCancel = (): void => {
         clearForm();
-        setWelcomeMessage("");
+        setShowMessage(false);
         props.onCancelEditing();
+
+        nameInputRef.current?.focus();
     };
 
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
+    const handleSubmit = async (
+        _previousState: EnrolmentState,
+        data: FormData
+    ): Promise<EnrolmentState> => {
 
-        if (!firstName.trim() || !lastName.trim()) {
-            setWelcomeMessage("Completa el nombre y los apellidos.");
-            return;
+        setShowMessage(true);
+
+        const submittedFirstName = String(data.get("fname") ?? "").trim();
+        const submittedLastName = String(data.get("lname") ?? "").trim();
+
+        if (!submittedFirstName || !submittedLastName) {
+            return {
+                error: "Completa el nombre y los apellidos.",
+                message: null
+            };
         }
+
+        await new Promise<void>((resolve) => {
+            setTimeout(resolve, 1000);
+        });
 
         const student: Student = {
             id: editingStudentID,
-            firstName: firstName.trim(),
-            lastName: lastName.trim(),
+            firstName: submittedFirstName,
+            lastName: submittedLastName,
             program: props.chosenProgram
         };
 
         if (editingStudentID === undefined) {
             props.onChangeEnrolments(props.currentEnrolments + 1);
-            setWelcomeMessage(`Bienvenido/a ${student.firstName} ${student.lastName}`);
-        } else {
-            setWelcomeMessage(`Estudiante actualizado: ${student.firstName} ${student.lastName}`);
         }
 
         props.onStudentChanged(student);
 
         clearForm();
+
+        shouldFocusName.current = true;
+
+        const message = editingStudentID === undefined
+            ? `Bienvenido/a ${student.firstName} ${student.lastName}`
+            : `Estudiante actualizado: ${student.firstName} ${student.lastName}`;
+
+        return {
+            error: null,
+            message
+        };
     };
 
-    useEffect(() => {
-        if (props.editingStudent) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-            setEditingStudentID(props.editingStudent.id);
+    const [state, formAction, pending] = useActionState(
+        handleSubmit,
+        {
+            error: null,
+            message: null
+        }
+    );
 
-            setFirstName(props.editingStudent.firstName);
-            setLastName(props.editingStudent.lastName);
-            setBtnTitle("Actualizar");
-            setWelcomeMessage("");
-        } else {
-            setEditingStudentID(undefined);
-            setFirstName("");
-            setLastName("");
-            setBtnTitle("Registrar");
+    const { onPendingChange } = props;
+
+    useEffect(() => {
+        onPendingChange(pending);
+    }, [pending, onPendingChange]);
+
+    useEffect(() => {
+        if (!pending && shouldFocusName.current) {
+            nameInputRef.current?.focus();
+            shouldFocusName.current = false;
+        }
+    }, [pending]);
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setFirstName(props.editingStudent?.firstName ?? "");
+        setLastName(props.editingStudent?.lastName ?? "");
+
+        if (props.editingStudent) {
+            setShowMessage(false);
         }
     }, [props.editingStudent]);
 
     return (
 
         <div>
-            <form className="enrolForm" onSubmit={handleSubmit}>
+            <form className="enrolForm" action={formAction}>
 
                 <h1>Datos del estudiante - {props.chosenProgram}</h1>
 
@@ -96,6 +137,7 @@ function EnrolmentForm(props: EnrolmentFormProps) {
                     value={firstName}
                     onChange={(event) => setFirstName(event.target.value)}
                     ref={nameInputRef}
+                    disabled={pending}
                     required
                 />
 
@@ -107,22 +149,38 @@ function EnrolmentForm(props: EnrolmentFormProps) {
                     name="lname"
                     value={lastName}
                     onChange={(event) => setLastName(event.target.value)}
+                    disabled={pending}
                     required
                 />
 
                 <div className="formActions">
-                    <input type="submit" value={btnTitle} />
+                    <input
+                        type="submit"
+                        value={pending
+                            ? editingStudentID === undefined
+                                ? "Registrando..."
+                                : "Actualizando..."
+                            : btnTitle}
+                        disabled={pending}
+                    />
 
                     <button
                         type="button"
                         className="cancelButton"
                         onClick={handleCancel}
+                        disabled={pending}
                     >
                         Cancelar
                     </button>
                 </div>
 
-                <label id="studentMsg" className="message">{welcomeMessage}</label>
+                <div
+                    id="studentMsg"
+                    className={state.error ? "message error" : "message"}
+                    aria-live="polite"
+                >
+                    {showMessage && !pending && (state.error ?? state.message)}
+                </div>
 
             </form>
         </div>

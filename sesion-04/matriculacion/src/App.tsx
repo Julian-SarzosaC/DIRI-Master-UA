@@ -12,6 +12,7 @@ function App() {
   const [pgEnrolmentData, setPgEnrolmentData] = useState(0)
   const [student, setStudent] = useState<Student>();
   const [editingStudent, setEditingStudent] = useState<Student>();
+  const [isProcessing, setIsProcessing] = useState(false);
 
   const handleProgramChange = (
     event: FormEvent<HTMLDivElement>
@@ -89,6 +90,7 @@ function App() {
               name="program"
               value="UG"
               checked={program === "UG"}
+              disabled={isProcessing}
             />
 
             <span>Grado</span>
@@ -100,6 +102,7 @@ function App() {
               name="program"
               value="PG"
               checked={program === "PG"}
+              disabled={isProcessing}
             />
 
             <span>Postgrado</span>
@@ -120,10 +123,14 @@ function App() {
           onStudentChanged={handleStudentChanged}
           editingStudent={editingStudent}
           onCancelEditing={handleCancelEditing}
+          onPendingChange={setIsProcessing}
         />
-        <EnrolList student={student}
+        <EnrolList
+          student={student}
           onStudentRemoved={handleStudentRemoved}
-          onStudentEditing={handleStudentEditing} />
+          onStudentEditing={handleStudentEditing}
+          isProcessing={isProcessing}
+        />
       </div>
     </div>
   );
